@@ -126,6 +126,22 @@ constexpr vector( std::initializer_list<T> init, const Allocator& alloc =
 </body>
 </html>
 
+**2.析构函数**  
+<html>
+<body>
+<!--StartFragment-->
+
+~vector(); | (C++20 前)
+:-- | :--
+constexpr ~vector(); | (C++20 起)
+
+<!--EndFragment-->
+</body>
+</html>
+销毁vector。调用元素的析构函数，然后解分配所用的存储。注意，若元素是指针，则不销毁所指向的对象，复杂度与vector大小成线性。  
+
+
+
 
 
 
