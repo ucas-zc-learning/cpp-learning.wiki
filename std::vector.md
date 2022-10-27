@@ -12,8 +12,8 @@ constexpr vector() noexcept(noexcept(Allocator())); | (C++20 起)
 
 <!--EndFragment-->
 </body>
-</html>
-2）构造拥有给定分配器alloc的空容器，**复杂度**为常数。  
+</html>  
+2）构造拥有给定分配器alloc的空容器，复杂度为常数。  
 <html>
 <body>
 <!--StartFragment-->
@@ -26,7 +26,7 @@ constexpr explicit vector( const Allocator& alloc ) noexcept; | (C++20 �
 <!--EndFragment-->
 </body>
 </html>
-3）构造拥有count个有值value的元素的容器，**复杂度**与count成线性。  
+3）构造拥有count个有值value的元素的容器，复杂度与count成线性。  
 <html>
 <body>
 <!--StartFragment-->
@@ -39,7 +39,7 @@ constexpr vector(size_type count, const T& value, const Allocator& alloc 
 <!--EndFragment-->
 </body>
 </html>
-4）构造拥有个count默认插入的T实例的容器。不进行复制，**复杂度**与count成线性。  
+4）构造拥有个count默认插入的T实例的容器。不进行复制，复杂度与count成线性。  
 <html>
 <body>
 <!--StartFragment-->
@@ -52,7 +52,7 @@ constexpr explicit vector(size_type count, const Allocator& alloc = Alloc
 <!--EndFragment-->
 </body>
 </html>
-5）构造拥有范围[first, last)内容的容器，**复杂度**与first和last的距离成线性。  
+5）构造拥有范围[first, last)内容的容器，复杂度与first和last的距离成线性。  
 <html>
 <body>
 <!--StartFragment-->
@@ -64,7 +64,7 @@ template<class InputIt>constexpr vector(InputIt first, InputIt last, const A
 <!--EndFragment-->
 </body>
 </html>
-6）**复制构造函数**。构造拥有other内容的容器，如同通过调用std::allocator_traits<allocator_type>::select_on_container_copy_construction(other.get_allocator())获得分配器，**复杂度**与other的大小成线性。  
+6）复制构造函数。构造拥有other内容的容器，如同通过调用std::allocator_traits<allocator_type>::select_on_container_copy_construction(other.get_allocator())获得分配器，复杂度与other的大小成线性。  
 <html>
 <body>
 <!--StartFragment-->
@@ -76,7 +76,7 @@ constexpr vector(const vector& other); | (C++20 起)
 <!--EndFragment-->
 </body>
 </html>
-7）构造拥有other内容的容器，以alloc为分配器，**复杂度**与other的大小成线性。  
+7）构造拥有other内容的容器，以alloc为分配器，复杂度与other的大小成线性。  
 <html>
 <body>
 <!--StartFragment-->
@@ -88,7 +88,7 @@ constexpr vector( const vector& other, const Allocator& alloc ); | (C++2
 <!--EndFragment-->
 </body>
 </html>
-8）**移动构造函数**。用移动语义构造拥有other内容的容器。分配器通过属于other的分配器移动构造获得。移动后，保证other为empty()，**复杂度**为常数。  
+8）移动构造函数。用移动语义构造拥有other内容的容器。分配器通过属于other的分配器移动构造获得。移动后，保证other为empty()，复杂度为常数。  
 <html>
 <body>
 <!--StartFragment-->
@@ -101,7 +101,7 @@ constexpr vector( vector&& other ) noexcept; | (C++20 起)
 <!--EndFragment-->
 </body>
 </html>
-9）**有分配器扩展的移动构造函数**。以alloc为新容器的分配器，从other移动内容；若alloc != other.get_allocator()，则它导致逐元素移动。（该情况下，移动后不保证other为空），若alloc != other.get_allocator()则**复杂度**为线性，否则为常数。  
+9）有分配器扩展的移动构造函数。以alloc为新容器的分配器，从other移动内容；若alloc != other.get_allocator()，则它导致逐元素移动。（该情况下，移动后不保证other为空），若alloc != other.get_allocator()则复杂度为线性，否则为常数。  
 <html>
 <body>
 <!--StartFragment-->
@@ -113,7 +113,7 @@ constexpr vector( vector&& other, const Allocator& alloc ); | (C++20 起)
 <!--EndFragment-->
 </body>
 </html>
-10）构造拥有initializer_list init内容的容器，**复杂度**与init的大小成线性。  
+10）构造拥有initializer_list init内容的容器，复杂度与init的大小成线性。  
 <html>
 <body>
 <!--StartFragment-->
