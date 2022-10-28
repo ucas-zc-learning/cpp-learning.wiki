@@ -151,8 +151,23 @@ constexpr reference front(); | (C++20 起)
 const_reference front() const; | (C++20 前)
 constexpr const_reference front() const; | (C++20 起)
 
-**复杂度**为常数。  
+**复杂度**为常数。 
+ 
+**7.迭代器**  
+->**std::vector<T,Allocator>::begin, std::vector<T,Allocator>::cbegin**  
+返回指向 `vector` 首元素的迭代器。  
+若 `vector` 为空，则返回的迭代器将等于 `end()` 。  
+iterator begin(); | (C++11 前)
+:-- | :--
+iterator begin() noexcept; | (C++11 起)(C++20 前)
+constexpr iterator begin() noexcept; | (C++20 起)
+const_iterator begin() const; | (C++11 前)
+const_iterator begin() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_iterator begin() const noexcept; | (C++20 起)
+const_iterator cbegin() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_iterator cbegin() const noexcept; | (C++20 起)
 
+*复杂度*为常数。
 
 
 
