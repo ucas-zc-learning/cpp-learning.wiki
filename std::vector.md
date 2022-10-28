@@ -152,7 +152,27 @@ const_reference front() const; | (C++20 前)
 constexpr const_reference front() const; | (C++20 起)
 
 **复杂度**为常数。 
- 
+->**std::vector<T,Allocator>::back**  
+返回到容器最后一个元素的引用。  
+在空容器上对 `back` 的调用是未定义的。  
+reference back(); | (C++20 前)
+:-- | :--
+constexpr reference back(); | (C++20 起)
+const_reference back() const; | (C++20 前)
+constexpr const_reference back() const; | (C++20 起)
+
+**复杂度**为常数。  
+->**std::vector<T,Allocator>::data**  
+返回指向作为元素存储工作的底层数组的指针。  
+指针满足范围 `[data(); data() + size())` 始终是合法范围，即使容器为空（该情况下 `data()` 不可解引用）。  
+T* data() noexcept; | (C++11 起)(C++20 前)
+-- | --
+constexpr T* data() noexcept; | (C++20 起)
+const T* data() const noexcept; | (C++11 起)(C++20 前)
+constexpr const T* data() const noexcept; | (C++20 起)
+
+**复杂度**为常数。  
+
 **7.迭代器**  
 ->**std::vector<T,Allocator>::begin, std::vector<T,Allocator>::cbegin**  
 返回指向 `vector` 首元素的迭代器。  
