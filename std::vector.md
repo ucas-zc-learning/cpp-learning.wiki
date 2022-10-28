@@ -121,6 +121,30 @@ constexpr allocator_type get_allocator() const noexcept; | (C++20 起)
 
 **复杂度**为常数级。  
 
+**6、元素访问**  
+->**std::vector<T,Allocator>::at**  
+返回位于指定位置 `pos` 的元素的引用，**有边界检查**。  
+若 `pos` 不在容器范围内，则抛出 `std::out_of_range` 类型的异常。  
+reference at( size_type pos ); | (C++20 前)
+:-- | :--
+constexpr reference at( size_type pos ); | (C++20 起)
+const_reference at( size_type pos ) const; | (C++20 前)
+constexpr const_reference at( size_type pos ) const; | (C++20 起)
+
+**复杂度**为常数级别。  
+->**std::vector<T,Allocator>::operator[]**  
+返回位于指定位置 `pos` 的元素的引用。**不进行边界检查**。  
+reference operator[]( size_type pos ); | (C++20 前)
+:-- | :-- 
+constexpr reference operator[]( size_type pos ); | (C++20 起)
+const_reference operator[]( size_type pos ) const; | (C++20 前)
+constexpr const_reference operator[]( size_type pos ) const; | (C++20 起)
+
+不同于 `std::map::operator[]` ，此运算符决不插入新元素到容器。通过此运算符访问不存在的元素是未定义行为。
+
+
+
+
 
   
 
