@@ -95,20 +95,34 @@ void assign( size_type count, const T& value ); | (C++20 前)
 :-- | :--
 constexpr void assign( size_type count, const T& value ); | (C++20 起)
 
-**复杂度**与 `count` 成线性。  
+**复杂度**与 `count` 成线性。
+
+->**以范围 `[first, last)` 中元素的副本替换内容**  
+若任一参数是指向 `*this` 中的迭代器则行为未定义。
+template< class InputIt >void assign( InputIt first, InputIt last ); | (C++20 前)
+:-- | :--
+template< class InputIt >constexpr void assign( InputIt first, InputIt last ); | (C++20 起)
+
+**复杂度**与 `first` 和 `last` 间的距离成线性。  
+
+->**以来自 `initializer_list ilist` 的元素替换内容**  
+void assign( std::initializer_list<T> ilist ); | (C++11 起)(C++20 前)
+:-- | :--
+constexpr void assign( std::initializer_list<T> ilist ); | (C++20 起)
+
+**复杂度**以来自 `initializer_list ilist` 的元素替换内容。  
+
+**5.std::vector<T,Allocator>::get_allocator**  
+返回与容器关联的分配器  
+allocator_type get_allocator() const; | (C++11 前)
+:-- | :--
+allocator_type get_allocator() const noexcept; | (C++11 起)(C++20 前)
+constexpr allocator_type get_allocator() const noexcept; | (C++20 起)
+
+**复杂度**为常数级。  
+
 
   
-
-
-
-
-
-
-
-
-
-
-
 
 
 
