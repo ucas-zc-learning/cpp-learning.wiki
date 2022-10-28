@@ -166,7 +166,7 @@ constexpr const_reference back() const; | (C++20 起)
 返回指向作为元素存储工作的底层数组的指针。  
 指针满足范围 `[data(); data() + size())` 始终是合法范围，即使容器为空（该情况下 `data()` 不可解引用）。  
 T* data() noexcept; | (C++11 起)(C++20 前)
--- | --
+:-- | :--
 constexpr T* data() noexcept; | (C++20 起)
 const T* data() const noexcept; | (C++11 起)(C++20 前)
 constexpr const T* data() const noexcept; | (C++20 起)
@@ -187,7 +187,49 @@ constexpr const_iterator begin() const noexcept; | (C++20 起)
 const_iterator cbegin() const noexcept; | (C++11 起)(C++20 前)
 constexpr const_iterator cbegin() const noexcept; | (C++20 起)
 
-*复杂度*为常数。
+**复杂度**为常数。  
+->**std::vector<T,Allocator>::end, std::vector<T,Allocator>::cend**  
+返回指向 `vector` 末元素后一元素的迭代器。  
+此元素表现为占位符；**试图访问它导致未定义行为**。  
+iterator end(); | (C++11 前)
+:-- | :--
+iterator end() noexcept; | (C++11 起)(C++20 前)
+constexpr iterator end() noexcept; | (C++20 起)
+const_iterator end() const; | (C++11 前)
+const_iterator end() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_iterator end() const noexcept; | (C++20 起)
+const_iterator cend() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_iterator cend() const noexcept; | (C++20 起)
+
+**复杂度**为常数。  
+->**std::vector<T,Allocator>::rbegin, std::vector<T,Allocator>::crbegin**  
+返回指向逆向 `vector` 首元素的逆向迭代器。  
+它对应非逆向 `vector` 的末元素。若 `vector` 为空，则返回的迭代器等于 `rend()` 。  
+reverse_iterator rbegin(); | (C++11 前)
+:-- | :--
+reverse_iterator rbegin() noexcept; | (C++11 起)(C++20 前)
+constexpr reverse_iterator rbegin() noexcept; | (C++20 起)
+const_reverse_iterator rbegin() const; | (C++11 前)
+const_reverse_iterator rbegin() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_reverse_iterator rbegin() const noexcept; | (C++20 起)
+const_reverse_iterator crbegin() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_reverse_iterator crbegin() const noexcept; | (C++20 起)
+
+**复杂度**为常数。  
+->**std::vector<T,Allocator>::rend, std::vector<T,Allocator>::crend**  
+返回指向逆向 `vector` 末元素后一元素的逆向迭代器。  
+它对应非逆向 `vector` 首元素的前一元素。此元素表现为占位符，**试图访问它导致未定义行为**。  
+reverse_iterator rend(); | (C++11 前)
+:-- | :--
+reverse_iterator rend() noexcept; | (C++11 起)(C++20 前)
+constexpr reverse_iterator rend() noexcept; | (C++20 起)
+const_reverse_iterator rend() const; | (C++11 前)
+const_reverse_iterator rend() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_reverse_iterator rend() const noexcept; | (C++20 起)
+const_reverse_iterator crend() const noexcept; | (C++11 起)(C++20 前)
+constexpr const_reverse_iterator crend() const noexcept; | (C++20 起)
+
+**复杂度**为常数。  
 
 
 
