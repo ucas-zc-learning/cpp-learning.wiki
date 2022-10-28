@@ -89,6 +89,16 @@ constexpr vector& operator=( std::initializer_list<T> ilist ); | (C++20 起
 
 **复杂度**与 `*this` 和 `ilist` 的大小成线性。  
 
+**4.std::vector<T,Allocator>::assign**（替换容器的内容）  
+->**以 `count` 份 `value` 的副本替换内容**  
+void assign( size_type count, const T& value ); | (C++20 前)
+:-- | :--
+constexpr void assign( size_type count, const T& value ); | (C++20 起)
+
+**复杂度**与 `count` 成线性。  
+
+  
+
 
 
 
