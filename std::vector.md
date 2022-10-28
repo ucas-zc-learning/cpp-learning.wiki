@@ -140,7 +140,18 @@ constexpr reference operator[]( size_type pos ); | (C++20 起)
 const_reference operator[]( size_type pos ) const; | (C++20 前)
 constexpr const_reference operator[]( size_type pos ) const; | (C++20 起)
 
-不同于 `std::map::operator[]` ，此运算符决不插入新元素到容器。通过此运算符访问不存在的元素是未定义行为。
+不同于 `std::map::operator[]` ，此运算符决不插入新元素到容器。通过此运算符访问不存在的元素是未定义行为。  
+**复杂度**为常数。  
+->**std::vector<T,Allocator>::front**  
+返回到容器首元素的引用。  
+在空容器上对 `front` 的调用是未定义的。  
+reference front(); | (C++20 前)
+:-- | :--
+constexpr reference front(); | (C++20 起)
+const_reference front() const; | (C++20 前)
+constexpr const_reference front() const; | (C++20 起)
+
+**复杂度**为常数。  
 
 
 
